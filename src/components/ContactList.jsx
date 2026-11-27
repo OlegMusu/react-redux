@@ -70,7 +70,7 @@ export default function ContactList() {
           })}
         </ul>
       ) : (
-        <p>No data</p>
+        <p>No found contact</p>
       )}
     </>
   );
