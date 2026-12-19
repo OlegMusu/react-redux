@@ -52,6 +52,11 @@
 
 body {
   margin: 0;
+  background: #dbdbdb;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 #root {

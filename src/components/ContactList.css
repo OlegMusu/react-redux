@@ -1,0 +1,107 @@
+.contact-container {
+  padding: 10px 260px;
+  background: #ffffff;
+}
+
+.contact-title {
+  color: #252b3a;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-input {
+  width: 100%;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.5s, box-shadow 0.5s;
+}
+
+.contact-input:focus {
+  box-shadow: 0 0 0 3px #4b5aff8c;
+}
+
+.add-button {
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #5865f2;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.5s;
+}
+
+.add-button:hover {
+  background: #424edb;
+}
+
+.search-input {
+  margin: 35px 0;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #f8f9fc;
+  border: none;
+  border-radius: 10px;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.contact-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.103);
+}
+
+.contact-info {
+    display: flex;
+    gap: 10px;
+}
+
+.contact-info h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  color: #252b3a;
+}
+
+.contact-info p {
+  margin: 0;
+  color: #7b8495;
+  font-size: 13px;
+}
+
+.delete-button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 7px;
+  background: #ffe8e8;
+  color: #e04444;
+  font-weight: 600;
+  cursor: pointer; 
+  transition: background 0.5s;
+}
+
+.delete-button:hover {
+  background: #ffcaca;
+}
+
+.empty-message {
+  padding: 20px 0;
+}

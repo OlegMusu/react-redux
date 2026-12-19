@@ -3,6 +3,8 @@ import { deleteCard, addCard } from "../redux/actions";
 import { useState } from "react";
 import { nanoid } from "nanoid";
 
+import "./ContactList.css";
+
 export default function ContactList() {
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
@@ -30,48 +32,56 @@ export default function ContactList() {
   };
   return (
     <>
-      <form onSubmit={handleSubmit}>
+      <div className="contact-container">
+        <h1 className="contact-title">Phonebook</h1>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <input
+            className="contact-input"
+            type="text"
+            placeholder="Enter name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+          />
+          <input
+            className="contact-input"
+            type="text"
+            placeholder="Enter phone number"
+            value={number}
+            onChange={(event) => setNumber(event.target.value)}
+          />
+          <button className="add-button" type="submit">
+            Add contact
+          </button>
+        </form>
         <input
+          className="contact-input search-input"
+          onChange={(evt) => setFilter(evt.target.value)}
+          value={filter}
           type="text"
-          placeholder="name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
+          placeholder="Search contact..."
         />
-        <input
-          type="text"
-          placeholder="number"
-          value={number}
-          onChange={(event) => setNumber(event.target.value)}
-        />
-        <button type="submit">add</button>
-      </form>
-      <input
-        onChange={(evt) => setFilter(evt.target.value)}
-        value={filter}
-        type="text"
-        placeholder="search"
-      />
-
-      {filteredContacts.length > 0 ? (
-        <ul>
-          {filteredContacts.map((contact) => {
-            return (
-              <li key={contact.id}>
-                <h2>{contact.name}</h2>
-                <p>{contact.number}</p>
+        {filteredContacts.length > 0 ? (
+          <ul className="contact-list">
+            {filteredContacts.map((contact) => (
+              <li className="contact-item" key={contact.id}>
+                <div className="contact-info">
+                  <h2>{contact.name}</h2>
+                  <p>{contact.number}</p>
+                </div>
                 <button
+                  className="delete-button"
                   type="button"
                   onClick={() => dispatch(deleteCard(contact.id))}
                 >
-                  del
+                  Delete
                 </button>
               </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p>No found contact</p>
-      )}
+            ))}
+          </ul>
+        ) : (
+          <p className="empty-message">No contacts found</p>
+        )}
+      </div>
     </>
   );
 }
